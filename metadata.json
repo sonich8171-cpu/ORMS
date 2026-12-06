@@ -1,0 +1,8 @@
+{
+  "name": "Orane Recruitment Management System",
+  "description": "Academic enterprise recruitment management prototype inspired by SAP SuccessFactors Recruiting Management, featuring job requisitions, candidate management, application tracking, screening, and live recruitment reports.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
