@@ -1,16 +1,60 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-sans: "Public Sans", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
+@keyframes orane-drift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.7;
+  }
+  50% {
+    transform: translate3d(28px, 18px, 0) scale(1.08);
+    opacity: 0.95;
+  }
+}
+
+@keyframes orane-drift-reverse {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.65;
+  }
+  50% {
+    transform: translate3d(-24px, -20px, 0) scale(1.06);
+    opacity: 0.9;
+  }
+}
+
+.animate-orane-drift {
+  animation: orane-drift 14s ease-in-out infinite;
+}
+
+.animate-orane-drift-reverse {
+  animation: orane-drift-reverse 18s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-orane-drift,
+  .animate-orane-drift-reverse {
+    animation: none;
+  }
+}
+
 @layer base {
   html {
     font-family: var(--font-sans);
-    color: #0F172A;
-    background-color: #F5F7FA;
+    color: #101828;
+    background-color: #F8FAFC;
+  }
+
+  html.dark {
+    color: #F1F5F9;
+    background-color: #0B1120;
   }
 
   h1, h2, h3, h4, .font-display {

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import {
   Briefcase,
   Users,
@@ -9,6 +9,8 @@ import {
   FlaskConical,
   HelpCircle,
   RotateCcw,
+  PanelLeftClose,
+  PanelLeftOpen,
   X,
 } from 'lucide-react';
 import { useRecruitment } from '../context/RecruitmentContext';
@@ -38,7 +40,9 @@ const NAV_ITEMS: NavItem[] = [
 ];
 
 export const Sidebar: React.FC<SidebarProps> = ({ mobileOpen, onCloseMobile }) => {
-  const { activeTab, setActiveTab, jobs, candidates, applications, resetDemoData } = useRecruitment();
+  const { activeTab, setActiveTab, jobs, candidates, applications, resetDemoData } =
+    useRecruitment();
+  const [collapsed, setCollapsed] = useState(false);
 
   const getCount = (id: NavigationTab): number | null => {
     switch (id) {
@@ -60,12 +64,14 @@ export const Sidebar: React.FC<SidebarProps> = ({ mobileOpen, onCloseMobile }) =
     onCloseMobile();
   };
 
-  const renderGroup = (title: string, group: NavItem['group']) => (
+  const renderGroup = (title: string, group: NavItem['group'], isCollapsed: boolean) => (
     <div className="mb-5">
-      <div className="px-3 mb-1.5 text-[11px] font-semibold tracking-wide text-slate-500">
-        {title}
-      </div>
-      <nav className="space-y-0.5" aria-label={title}>
+      {!isCollapsed && (
+        <div className="px-3 mb-1.5 text-[11px] font-semibold tracking-wide text-slate-400">
+          {title}
+        </div>
+      )}
+      <nav className="space-y-1" aria-label={title}>
         {NAV_ITEMS.filter((item) => item.group === group).map((item) => {
           const Icon = item.icon;
           const isActive = activeTab === item.id;
@@ -75,24 +81,28 @@ export const Sidebar: React.FC<SidebarProps> = ({ mobileOpen, onCloseMobile }) =
               key={item.id}
               type="button"
               onClick={() => handleSelect(item.id)}
-              className={`w-full flex items-center justify-between px-3 py-2.5 text-sm font-medium rounded-md transition-colors whitespace-nowrap ${
+              title={isCollapsed ? item.label : undefined}
+              aria-current={isActive ? 'page' : undefined}
+              className={`w-full flex items-center ${
+                isCollapsed ? 'justify-center px-2 py-2.5' : 'justify-between px-3 py-2.5'
+              } text-sm font-medium rounded-lg transition-colors whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] ${
                 isActive
-                  ? 'bg-[#EFF6FF] text-[#0B57D0]'
-                  : 'text-slate-700 hover:bg-slate-100 hover:text-slate-900'
+                  ? 'bg-[#2563EB] text-white shadow-xs'
+                  : 'text-slate-300 hover:bg-white/10 hover:text-white'
               }`}
             >
-              <span className="flex items-center gap-2.5 truncate">
+              <span className={`flex items-center ${isCollapsed ? '' : 'gap-2.5 truncate'}`}>
                 <Icon
                   className={`w-4 h-4 shrink-0 ${
-                    isActive ? 'text-[#0B57D0]' : 'text-slate-500'
+                    isActive ? 'text-white' : 'text-slate-400'
                   }`}
                 />
-                <span className="truncate">{item.label}</span>
+                {!isCollapsed && <span className="truncate">{item.label}</span>}
               </span>
-              {count !== null && (
+              {!isCollapsed && count !== null && (
                 <span
                   className={`ml-2 text-xs font-mono tabular-nums ${
-                    isActive ? 'text-[#0B57D0] font-semibold' : 'text-slate-500'
+                    isActive ? 'text-blue-100 font-semibold' : 'text-slate-400'
                   }`}
                 >
                   {count}
@@ -105,53 +115,99 @@ export const Sidebar: React.FC<SidebarProps> = ({ mobileOpen, onCloseMobile }) =
     </div>
   );
 
-  const sidebarContent = (
-    <div className="flex flex-col h-full bg-white border-r border-slate-200 w-[260px]">
-      <div className="flex items-center justify-between px-4 h-16 border-b border-slate-200 shrink-0">
+  const renderSidebarBody = (isCollapsed: boolean, isMobile = false) => (
+    <div
+      className={`flex flex-col h-full bg-[#101828] text-slate-100 border-r border-slate-800 transition-all duration-200 ${
+        isCollapsed ? 'w-[76px]' : 'w-[264px]'
+      }`}
+    >
+      {/* Brand + Collapse Header */}
+      <div
+        className={`flex items-center ${
+          isCollapsed ? 'justify-center px-2' : 'justify-between px-4'
+        } h-16 border-b border-slate-800 shrink-0`}
+      >
         <button
           type="button"
           onClick={() => handleSelect('dashboard')}
-          className="flex items-center gap-2.5 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B57D0] rounded"
+          className="flex items-center gap-2.5 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] rounded-md"
+          title="Orane RMS Dashboard"
         >
-          <div className="w-8 h-8 rounded-md bg-[#0B57D0] text-white flex items-center justify-center font-display font-bold text-sm shrink-0">
+          <div className="w-8 h-8 rounded-lg bg-[#2563EB] text-white flex items-center justify-center font-display font-bold text-sm shrink-0">
             OR
           </div>
-          <div className="min-w-0">
-            <div className="font-display font-bold text-sm text-slate-900 leading-tight whitespace-nowrap">
-              Orane RMS
+          {!isCollapsed && (
+            <div className="min-w-0">
+              <div className="font-display font-bold text-sm text-white leading-tight whitespace-nowrap">
+                Orane RMS
+              </div>
+              <div className="text-[11px] text-slate-400 leading-tight whitespace-nowrap">
+                Talent &amp; Recruiting Suite
+              </div>
             </div>
-            <div className="text-[11px] text-slate-500 leading-tight whitespace-nowrap">
-              Talent &amp; Recruiting Suite
-            </div>
-          </div>
+          )}
         </button>
-        <button
-          type="button"
-          onClick={onCloseMobile}
-          className="lg:hidden p-1.5 text-slate-500 hover:text-slate-900 rounded"
-          aria-label="Close navigation"
-        >
-          <X className="w-5 h-5" />
-        </button>
+
+        {isMobile ? (
+          <button
+            type="button"
+            onClick={onCloseMobile}
+            className="lg:hidden p-1.5 text-slate-400 hover:text-white rounded-md"
+            aria-label="Close navigation"
+          >
+            <X className="w-5 h-5" />
+          </button>
+        ) : (
+          !isCollapsed && (
+            <button
+              type="button"
+              onClick={() => setCollapsed(true)}
+              className="hidden lg:inline-flex p-1.5 text-slate-400 hover:text-white hover:bg-white/10 rounded-md transition-colors"
+              aria-label="Collapse sidebar"
+              title="Collapse sidebar"
+            >
+              <PanelLeftClose className="w-4 h-4" />
+            </button>
+          )
+        )}
       </div>
 
+      {isCollapsed && !isMobile && (
+        <div className="px-2 pt-3 flex justify-center">
+          <button
+            type="button"
+            onClick={() => setCollapsed(false)}
+            className="p-2 text-slate-400 hover:text-white hover:bg-white/10 rounded-lg transition-colors"
+            aria-label="Expand sidebar"
+            title="Expand sidebar"
+          >
+            <PanelLeftOpen className="w-4 h-4" />
+          </button>
+        </div>
+      )}
+
+      {/* Navigation */}
       <div className="flex-1 overflow-y-auto px-3 py-4">
-        {renderGroup('Overview', 'main')}
-        {renderGroup('Recruiting Modules', 'modules')}
-        {renderGroup('Verification & Info', 'system')}
+        {renderGroup('Overview', 'main', isCollapsed)}
+        {renderGroup('Recruiting Modules', 'modules', isCollapsed)}
+        {renderGroup('Verification & Info', 'system', isCollapsed)}
       </div>
 
-      <div className="p-3 border-t border-slate-200 bg-slate-50/70">
+      {/* Footer Action */}
+      <div className="p-3 border-t border-slate-800 bg-[#0B1120]/60">
         <button
           type="button"
           onClick={() => {
             resetDemoData();
             onCloseMobile();
           }}
-          className="w-full flex items-center justify-center gap-2 px-3 py-2 text-xs font-medium text-slate-700 bg-white border border-slate-200 rounded-md hover:bg-slate-100 hover:text-slate-900 transition-colors whitespace-nowrap"
+          title={isCollapsed ? 'Reset Session Demo Data' : undefined}
+          className={`w-full flex items-center justify-center ${
+            isCollapsed ? 'px-2 py-2' : 'gap-2 px-3 py-2'
+          } text-xs font-medium text-slate-200 bg-white/5 border border-white/10 rounded-lg hover:bg-white/10 hover:text-white transition-colors whitespace-nowrap`}
         >
-          <RotateCcw className="w-3.5 h-3.5 text-slate-500" />
-          Reset Session Demo Data
+          <RotateCcw className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+          {!isCollapsed && <span>Reset Session Demo Data</span>}
         </button>
       </div>
     </div>
@@ -159,16 +215,16 @@ export const Sidebar: React.FC<SidebarProps> = ({ mobileOpen, onCloseMobile }) =
 
   return (
     <>
-      <aside className="hidden lg:block shrink-0">{sidebarContent}</aside>
+      <aside className="hidden lg:block shrink-0">{renderSidebarBody(collapsed, false)}</aside>
 
       {mobileOpen && (
         <div className="fixed inset-0 z-50 lg:hidden flex">
           <div
-            className="fixed inset-0 bg-slate-900/40"
+            className="fixed inset-0 bg-slate-950/60 backdrop-blur-xs"
             onClick={onCloseMobile}
             aria-hidden="true"
           />
-          <div className="relative z-10 flex h-full">{sidebarContent}</div>
+          <div className="relative z-10 flex h-full">{renderSidebarBody(false, true)}</div>
         </div>
       )}
     </>

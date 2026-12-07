@@ -2,19 +2,29 @@ import React from 'react';
 import { ApplicationStatus, ScreeningDecision } from '../types/recruitment';
 
 const STATUS_STYLES: Record<ApplicationStatus, string> = {
-  Applied: 'bg-slate-100 text-slate-700 border-slate-200',
-  Screening: 'bg-sky-50 text-sky-800 border-sky-200',
-  Shortlisted: 'bg-blue-50 text-blue-800 border-blue-200',
-  Interview: 'bg-indigo-50 text-indigo-800 border-indigo-200',
-  Selected: 'bg-emerald-50 text-emerald-800 border-emerald-200',
-  Rejected: 'bg-rose-50 text-rose-800 border-rose-200',
+  Applied:
+    'bg-slate-100 text-slate-700 border-slate-200 dark:bg-slate-800 dark:text-slate-200 dark:border-slate-700',
+  Screening:
+    'bg-sky-50 text-sky-800 border-sky-200 dark:bg-sky-950/60 dark:text-sky-300 dark:border-sky-800',
+  Shortlisted:
+    'bg-blue-50 text-[#2563EB] border-blue-200 dark:bg-blue-950/60 dark:text-blue-300 dark:border-blue-800',
+  Interview:
+    'bg-violet-50 text-[#7C3AED] border-violet-200 dark:bg-violet-950/60 dark:text-violet-300 dark:border-violet-800',
+  Selected:
+    'bg-emerald-50 text-[#059669] border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800',
+  Rejected:
+    'bg-rose-50 text-[#E11D48] border-rose-200 dark:bg-rose-950/60 dark:text-rose-300 dark:border-rose-800',
 };
 
 const SCREENING_STYLES: Record<ScreeningDecision, string> = {
-  Pending: 'bg-slate-100 text-slate-600 border-slate-200',
-  Recommended: 'bg-emerald-50 text-emerald-800 border-emerald-200',
-  'On Hold': 'bg-amber-50 text-amber-800 border-amber-200',
-  'Not Suitable': 'bg-rose-50 text-rose-800 border-rose-200',
+  Pending:
+    'bg-slate-100 text-slate-600 border-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700',
+  Recommended:
+    'bg-emerald-50 text-[#059669] border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800',
+  'On Hold':
+    'bg-amber-50 text-[#D97706] border-amber-200 dark:bg-amber-950/60 dark:text-amber-300 dark:border-amber-800',
+  'Not Suitable':
+    'bg-rose-50 text-[#E11D48] border-rose-200 dark:bg-rose-950/60 dark:text-rose-300 dark:border-rose-800',
 };
 
 export const ApplicationStatusTag: React.FC<{ status: ApplicationStatus }> = ({ status }) => (
@@ -36,7 +46,7 @@ export const ScreeningDecisionTag: React.FC<{ decision: ScreeningDecision }> = (
 export const DemoDataMarker: React.FC<{ isDemo: boolean }> = ({ isDemo }) => {
   if (!isDemo) return null;
   return (
-    <span className="inline-block font-mono text-[10px] font-semibold tracking-wider text-blue-700 bg-blue-50/70 border border-blue-200 px-1.5 py-0.5 rounded whitespace-nowrap">
+    <span className="inline-block font-mono text-[10px] font-semibold tracking-wider text-[#2563EB] dark:text-blue-300 bg-blue-50/70 dark:bg-blue-950/50 border border-blue-200 dark:border-blue-800 px-1.5 py-0.5 rounded whitespace-nowrap">
       DEMO DATA
     </span>
   );

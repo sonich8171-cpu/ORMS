@@ -89,26 +89,26 @@ export const TestCasesView: React.FC = () => {
 
   return (
     <div className="space-y-5">
-      <div className="bg-white border border-slate-200 rounded-lg p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl shadow-xs p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h2 className="font-display text-base font-semibold text-slate-900">
+          <h2 className="font-display text-base font-semibold text-[#101828] dark:text-white">
             Functional Verification &amp; Test Cases
           </h2>
-          <p className="text-xs text-slate-500 mt-0.5">
+          <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
             Documented test scenarios verifying validation, connected workflow transitions, and dynamic report reconciliation.
           </p>
         </div>
 
         <div className="flex items-center gap-3 shrink-0">
           {lastVerifiedAt && (
-            <span className="text-xs font-mono text-emerald-700 tabular-nums">
+            <span className="text-xs font-mono text-[#059669] dark:text-emerald-400 tabular-nums">
               Checked at {lastVerifiedAt}
             </span>
           )}
           <button
             type="button"
             onClick={handleRunLiveChecks}
-            className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium text-white bg-[#0B57D0] hover:bg-[#0947AD] rounded-md whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium text-white bg-[#2563EB] hover:bg-[#1D4ED8] rounded-lg whitespace-nowrap shadow-xs"
           >
             <Play className="w-3.5 h-3.5" />
             Run Live Session Check
@@ -120,19 +120,19 @@ export const TestCasesView: React.FC = () => {
         {testCases.map((tc) => (
           <article
             key={tc.id}
-            className="bg-white border border-slate-200 rounded-lg overflow-hidden"
+            className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl shadow-xs overflow-hidden"
           >
-            <div className="px-5 py-3.5 border-b border-slate-200 bg-slate-50/70 flex flex-wrap items-center justify-between gap-3">
+            <div className="px-5 py-3.5 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/60 flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-2.5">
-                <span className="font-mono text-xs font-semibold text-[#0B57D0]">{tc.id}</span>
-                <span className="text-slate-300" aria-hidden="true">
+                <span className="font-mono text-xs font-semibold text-[#2563EB] dark:text-blue-400">{tc.id}</span>
+                <span className="text-slate-300 dark:text-slate-600" aria-hidden="true">
                   ·
                 </span>
-                <h3 className="font-display text-sm font-semibold text-slate-900">{tc.title}</h3>
+                <h3 className="font-display text-sm font-semibold text-[#101828] dark:text-white">{tc.title}</h3>
               </div>
               <div className="flex items-center gap-3">
-                <span className="text-xs text-slate-500">{tc.module}</span>
-                <span className="inline-flex items-center gap-1 px-2 py-0.5 text-xs font-medium bg-emerald-50 text-emerald-800 border border-emerald-200 rounded">
+                <span className="text-xs text-slate-500 dark:text-slate-400">{tc.module}</span>
+                <span className="inline-flex items-center gap-1 px-2 py-0.5 text-xs font-medium bg-emerald-50 dark:bg-emerald-950/60 text-[#059669] dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 rounded">
                   <CheckCircle2 className="w-3.5 h-3.5" />
                   {tc.status}
                 </span>
@@ -141,18 +141,18 @@ export const TestCasesView: React.FC = () => {
 
             <div className="p-5 grid grid-cols-1 lg:grid-cols-3 gap-5 text-xs leading-relaxed">
               <div>
-                <div className="font-semibold text-slate-700 mb-1">Test Scenario</div>
-                <p className="text-slate-600">{tc.scenario}</p>
+                <div className="font-semibold text-slate-700 dark:text-slate-300 mb-1">Test Scenario</div>
+                <p className="text-slate-600 dark:text-slate-400">{tc.scenario}</p>
               </div>
               <div>
-                <div className="font-semibold text-slate-700 mb-1">Expected Result</div>
-                <p className="text-slate-600">{tc.expectedResult}</p>
+                <div className="font-semibold text-slate-700 dark:text-slate-300 mb-1">Expected Result</div>
+                <p className="text-slate-600 dark:text-slate-400">{tc.expectedResult}</p>
               </div>
               <div>
-                <div className="font-semibold text-slate-700 mb-1">Actual Result</div>
-                <p className="text-slate-800 font-medium">{tc.actualResult}</p>
+                <div className="font-semibold text-slate-700 dark:text-slate-300 mb-1">Actual Result</div>
+                <p className="text-[#101828] dark:text-slate-200 font-medium">{tc.actualResult}</p>
                 {liveChecks[tc.id] && (
-                  <p className="mt-2 font-mono text-[11px] text-emerald-700 bg-emerald-50 border border-emerald-200 rounded px-2.5 py-1.5">
+                  <p className="mt-2 font-mono text-[11px] text-[#059669] dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 rounded-md px-2.5 py-1.5">
                     {liveChecks[tc.id]}
                   </p>
                 )}

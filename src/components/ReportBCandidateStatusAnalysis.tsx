@@ -4,11 +4,11 @@ import { useRecruitment } from '../context/RecruitmentContext';
 import { APPLICATION_STATUSES, ApplicationStatus } from '../types/recruitment';
 
 const PIPELINE_COLORS: Record<ApplicationStatus, string> = {
-  Applied: '#94A3B8',
+  Applied: '#64748B',
   Screening: '#0284C7',
-  Shortlisted: '#0B57D0',
-  Interview: '#4F46E5',
-  Selected: '#16A34A',
+  Shortlisted: '#2563EB',
+  Interview: '#7C3AED',
+  Selected: '#059669',
   Rejected: '#E11D48',
 };
 
@@ -81,15 +81,15 @@ export const ReportBCandidateStatusAnalysis: React.FC = () => {
         label: 'Total Applications',
         count: totalApplications,
         share: totalApplications > 0 ? 100 : 0,
-        accentText: 'text-[#0B57D0]',
-        dotColor: '#0B57D0',
+        accentText: 'text-[#2563EB] dark:text-blue-400',
+        dotColor: '#2563EB',
         note: 'All tracked records',
       },
       {
         label: 'Applied',
         count: counts.Applied,
         share: pct(counts.Applied),
-        accentText: 'text-slate-900',
+        accentText: 'text-[#101828] dark:text-white',
         dotColor: PIPELINE_COLORS.Applied,
         note: 'Awaiting screening',
       },
@@ -97,7 +97,7 @@ export const ReportBCandidateStatusAnalysis: React.FC = () => {
         label: 'Screening',
         count: counts.Screening,
         share: pct(counts.Screening),
-        accentText: 'text-sky-700',
+        accentText: 'text-sky-700 dark:text-sky-400',
         dotColor: PIPELINE_COLORS.Screening,
         note: 'HR evaluation stage',
       },
@@ -105,7 +105,7 @@ export const ReportBCandidateStatusAnalysis: React.FC = () => {
         label: 'Shortlisted',
         count: counts.Shortlisted,
         share: pct(counts.Shortlisted),
-        accentText: 'text-[#0B57D0]',
+        accentText: 'text-[#2563EB] dark:text-blue-400',
         dotColor: PIPELINE_COLORS.Shortlisted,
         note: 'Cleared for interview',
       },
@@ -113,7 +113,7 @@ export const ReportBCandidateStatusAnalysis: React.FC = () => {
         label: 'Interview',
         count: counts.Interview,
         share: pct(counts.Interview),
-        accentText: 'text-indigo-700',
+        accentText: 'text-[#7C3AED] dark:text-violet-400',
         dotColor: PIPELINE_COLORS.Interview,
         note: 'Active panel rounds',
       },
@@ -121,7 +121,7 @@ export const ReportBCandidateStatusAnalysis: React.FC = () => {
         label: 'Selected',
         count: counts.Selected,
         share: pct(counts.Selected),
-        accentText: 'text-emerald-700',
+        accentText: 'text-[#059669] dark:text-emerald-400',
         dotColor: PIPELINE_COLORS.Selected,
         note: 'Approved for hire',
       },
@@ -129,7 +129,7 @@ export const ReportBCandidateStatusAnalysis: React.FC = () => {
         label: 'Rejected',
         count: counts.Rejected,
         share: pct(counts.Rejected),
-        accentText: 'text-rose-700',
+        accentText: 'text-[#E11D48] dark:text-rose-400',
         dotColor: PIPELINE_COLORS.Rejected,
         note: 'Closed not suitable',
       },
@@ -137,7 +137,7 @@ export const ReportBCandidateStatusAnalysis: React.FC = () => {
         label: 'On Hold',
         count: onHoldCount,
         share: pct(onHoldCount),
-        accentText: 'text-amber-700',
+        accentText: 'text-[#D97706] dark:text-amber-400',
         dotColor: ON_HOLD_COLOR,
         note: 'Screening decision hold',
       },
@@ -413,22 +413,22 @@ export const ReportBCandidateStatusAnalysis: React.FC = () => {
   return (
     <section
       id="report-b-status-analysis"
-      className="bg-white border border-slate-200 rounded-lg overflow-hidden"
+      className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl shadow-xs overflow-hidden"
     >
       {/* Header */}
-      <div className="px-5 py-4 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div className="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h2 className="font-display text-base font-semibold text-slate-900">
+          <h2 className="font-display text-base font-semibold text-[#101828] dark:text-white">
             Report B: Candidate Recruitment Status Analysis
           </h2>
-          <p className="text-xs text-slate-500 mt-0.5">
+          <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
             Live status counts, percentage distribution, position-wise and date-wise pipeline breakdown, and bottleneck insights reconciled with Application Tracking.
           </p>
         </div>
         <button
           type="button"
           onClick={handleExportCSV}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-300 rounded-md hover:bg-slate-50 whitespace-nowrap self-start sm:self-auto"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-700 whitespace-nowrap self-start sm:self-auto"
         >
           <Download className="w-3.5 h-3.5" />
           Export CSV
@@ -441,10 +441,10 @@ export const ReportBCandidateStatusAnalysis: React.FC = () => {
           {summaryCards.map((card) => (
             <div
               key={card.label}
-              className="border border-slate-200 rounded-md p-3 bg-slate-50/50 flex flex-col justify-between"
+              className="border border-slate-200 dark:border-slate-800 rounded-lg p-3 bg-slate-50/50 dark:bg-slate-800/40 flex flex-col justify-between"
             >
               <div className="flex items-center justify-between gap-1.5">
-                <span className="text-[11px] font-medium text-slate-600 truncate">
+                <span className="text-[11px] font-medium text-slate-600 dark:text-slate-300 truncate">
                   {card.label}
                 </span>
                 <span
@@ -458,11 +458,11 @@ export const ReportBCandidateStatusAnalysis: React.FC = () => {
                 >
                   {card.count}
                 </span>
-                <span className="font-mono text-[11px] text-slate-500 tabular-nums">
+                <span className="font-mono text-[11px] text-slate-500 dark:text-slate-400 tabular-nums">
                   {card.share.toFixed(1)}%
                 </span>
               </div>
-              <div className="mt-1 text-[10px] text-slate-500 truncate">{card.note}</div>
+              <div className="mt-1 text-[10px] text-slate-500 dark:text-slate-400 truncate">{card.note}</div>
             </div>
           ))}
         </div>
@@ -470,24 +470,24 @@ export const ReportBCandidateStatusAnalysis: React.FC = () => {
         {/* Distribution Chart + Percentage Breakdown */}
         <div className="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
           {/* Chart */}
-          <div className="xl:col-span-7 border border-slate-200 rounded-md p-4 space-y-4">
+          <div className="xl:col-span-7 border border-slate-200 dark:border-slate-800 rounded-lg p-4 space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div>
-                <h3 className="font-display text-sm font-semibold text-slate-900">
+                <h3 className="font-display text-sm font-semibold text-[#101828] dark:text-white">
                   Recruitment-Status Distribution Chart
                 </h3>
-                <p className="text-[11px] text-slate-500">
+                <p className="text-[11px] text-slate-500 dark:text-slate-400">
                   Proportional pipeline share (6 stages = 100%) and active On Hold count
                 </p>
               </div>
-              <span className="font-mono text-xs text-slate-600 tabular-nums">
+              <span className="font-mono text-xs text-slate-600 dark:text-slate-300 tabular-nums">
                 Total: {totalApplications}
               </span>
             </div>
 
             {/* Proportional 100% Pipeline Bar */}
             <div>
-              <div className="h-4 w-full bg-slate-100 rounded overflow-hidden flex">
+              <div className="h-4 w-full bg-slate-100 dark:bg-slate-800 rounded overflow-hidden flex">
                 {totalApplications > 0 ? (
                   APPLICATION_STATUSES.map((status) => {
                     const count = statusMetrics.counts[status];
@@ -506,10 +506,10 @@ export const ReportBCandidateStatusAnalysis: React.FC = () => {
                     );
                   })
                 ) : (
-                  <div className="w-full h-full bg-slate-100" />
+                  <div className="w-full h-full bg-slate-100 dark:bg-slate-800" />
                 )}
               </div>
-              <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[11px] text-slate-600">
+              <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[11px] text-slate-600 dark:text-slate-300">
                 {distributionRows.map((item) => (
                   <span key={item.key} className="inline-flex items-center gap-1.5">
                     <span
@@ -523,17 +523,17 @@ export const ReportBCandidateStatusAnalysis: React.FC = () => {
             </div>
 
             {/* Detailed Horizontal Bar Chart */}
-            <div className="space-y-2.5 pt-2 border-t border-slate-200">
+            <div className="space-y-2.5 pt-2 border-t border-slate-200 dark:border-slate-800">
               {distributionRows.map((row) => {
                 const widthPct = (row.count / maxChartCount) * 100;
                 return (
                   <div
                     key={row.key}
                     className={`grid grid-cols-12 gap-2 items-center ${
-                      row.isSubsetFlag ? 'pt-2.5 mt-1 border-t border-dashed border-slate-200' : ''
+                      row.isSubsetFlag ? 'pt-2.5 mt-1 border-t border-dashed border-slate-200 dark:border-slate-700' : ''
                     }`}
                   >
-                    <div className="col-span-4 sm:col-span-3 flex items-center gap-2 text-xs font-medium text-slate-800">
+                    <div className="col-span-4 sm:col-span-3 flex items-center gap-2 text-xs font-medium text-slate-800 dark:text-slate-200">
                       <span
                         className="w-2.5 h-2.5 rounded-xs shrink-0"
                         style={{ backgroundColor: row.color }}
@@ -544,7 +544,7 @@ export const ReportBCandidateStatusAnalysis: React.FC = () => {
                       </span>
                     </div>
                     <div className="col-span-5 sm:col-span-6">
-                      <div className="h-5 bg-slate-100 rounded overflow-hidden">
+                      <div className="h-5 bg-slate-100 dark:bg-slate-800 rounded overflow-hidden">
                         <div
                           className="h-full rounded transition-all duration-200"
                           style={{
@@ -554,9 +554,9 @@ export const ReportBCandidateStatusAnalysis: React.FC = () => {
                         />
                       </div>
                     </div>
-                    <div className="col-span-3 text-right font-mono text-xs tabular-nums text-slate-700">
-                      <span className="font-semibold text-slate-900">{row.count}</span>{' '}
-                      <span className="text-slate-500">({row.share.toFixed(1)}%)</span>
+                    <div className="col-span-3 text-right font-mono text-xs tabular-nums text-slate-700 dark:text-slate-300">
+                      <span className="font-semibold text-[#101828] dark:text-white">{row.count}</span>{' '}
+                      <span className="text-slate-500 dark:text-slate-400">({row.share.toFixed(1)}%)</span>
                     </div>
                   </div>
                 );
@@ -565,28 +565,32 @@ export const ReportBCandidateStatusAnalysis: React.FC = () => {
           </div>
 
           {/* Percentage Breakdown Table */}
-          <div className="xl:col-span-5 border border-slate-200 rounded-md overflow-hidden">
-            <div className="px-4 py-3 bg-slate-50/80 border-b border-slate-200">
-              <h3 className="font-display text-sm font-semibold text-slate-900">
+          <div className="xl:col-span-5 border border-slate-200 dark:border-slate-800 rounded-lg overflow-hidden">
+            <div className="px-4 py-3 bg-slate-50/80 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-800">
+              <h3 className="font-display text-sm font-semibold text-[#101828] dark:text-white">
                 Status Percentage Breakdown
               </h3>
             </div>
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>
-                  <tr className="border-b border-slate-200 bg-slate-50/50 text-[11px] font-semibold text-slate-500">
+                  <tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/40 text-[11px] font-semibold text-slate-500 dark:text-slate-400">
                     <th className="py-2 px-4">Status</th>
                     <th className="py-2 px-3 text-right">Count</th>
                     <th className="py-2 px-4 text-right">% of Total</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-200 text-xs">
+                <tbody className="divide-y divide-slate-200 dark:divide-slate-800 text-xs">
                   {distributionRows.map((row) => (
                     <tr
                       key={row.key}
-                      className={row.isSubsetFlag ? 'bg-amber-50/40 hover:bg-amber-50/70' : 'hover:bg-slate-50'}
+                      className={
+                        row.isSubsetFlag
+                          ? 'bg-amber-50/40 dark:bg-amber-950/30 hover:bg-amber-50/70 dark:hover:bg-amber-950/50'
+                          : 'hover:bg-slate-50 dark:hover:bg-slate-800/60'
+                      }
                     >
-                      <td className="py-2 px-4 font-medium text-slate-800 flex items-center gap-2">
+                      <td className="py-2 px-4 font-medium text-slate-800 dark:text-slate-200 flex items-center gap-2">
                         <span
                           className="w-2 h-2 rounded-xs shrink-0"
                           style={{ backgroundColor: row.color }}
@@ -596,19 +600,19 @@ export const ReportBCandidateStatusAnalysis: React.FC = () => {
                           {row.isSubsetFlag ? ' (Screening Hold)*' : ''}
                         </span>
                       </td>
-                      <td className="py-2 px-3 text-right font-mono font-semibold text-slate-900 tabular-nums">
+                      <td className="py-2 px-3 text-right font-mono font-semibold text-[#101828] dark:text-white tabular-nums">
                         {row.count}
                       </td>
-                      <td className="py-2 px-4 text-right font-mono text-slate-700 tabular-nums">
+                      <td className="py-2 px-4 text-right font-mono text-slate-700 dark:text-slate-300 tabular-nums">
                         {row.share.toFixed(1)}%
                       </td>
                     </tr>
                   ))}
                 </tbody>
                 <tfoot>
-                  <tr className="border-t-2 border-slate-200 bg-slate-50 text-xs font-semibold text-slate-900">
+                  <tr className="border-t-2 border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/60 text-xs font-semibold text-[#101828] dark:text-white">
                     <td className="py-2.5 px-4">Total Applications (6 Stages)</td>
-                    <td className="py-2.5 px-3 text-right font-mono text-[#0B57D0] tabular-nums">
+                    <td className="py-2.5 px-3 text-right font-mono text-[#2563EB] dark:text-blue-400 tabular-nums">
                       {totalApplications}
                     </td>
                     <td className="py-2.5 px-4 text-right font-mono tabular-nums">
@@ -618,24 +622,24 @@ export const ReportBCandidateStatusAnalysis: React.FC = () => {
                 </tfoot>
               </table>
             </div>
-            <div className="px-4 py-2.5 bg-slate-50/60 border-t border-slate-200 text-[11px] text-slate-500 leading-relaxed">
-              * <span className="font-medium text-slate-700">On Hold</span> tracks active applications flagged with Screening Decision &ldquo;On Hold&rdquo; (currently within the Screening stage in Application Tracking).
+            <div className="px-4 py-2.5 bg-slate-50/60 dark:bg-slate-800/40 border-t border-slate-200 dark:border-slate-800 text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
+              * <span className="font-medium text-slate-700 dark:text-slate-200">On Hold</span> tracks active applications flagged with Screening Decision &ldquo;On Hold&rdquo; (currently within the Screening stage in Application Tracking).
             </div>
           </div>
         </div>
 
         {/* Job-Position-Wise Candidate Status Summary */}
-        <div className="border border-slate-200 rounded-md overflow-hidden">
-          <div className="px-4 py-3 bg-slate-50/80 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+        <div className="border border-slate-200 dark:border-slate-800 rounded-lg overflow-hidden">
+          <div className="px-4 py-3 bg-slate-50/80 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
             <div>
-              <h3 className="font-display text-sm font-semibold text-slate-900">
+              <h3 className="font-display text-sm font-semibold text-[#101828] dark:text-white">
                 Job-Position-Wise Candidate Status Summary
               </h3>
-              <p className="text-[11px] text-slate-500">
+              <p className="text-[11px] text-slate-500 dark:text-slate-400">
                 Pipeline stage distribution and vacancy fill progress per requisition
               </p>
             </div>
-            <span className="text-[11px] font-mono text-slate-500 tabular-nums">
+            <span className="text-[11px] font-mono text-slate-500 dark:text-slate-400 tabular-nums">
               {jobs.length} Requisitions
             </span>
           </div>
@@ -643,7 +647,7 @@ export const ReportBCandidateStatusAnalysis: React.FC = () => {
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="border-b border-slate-200 bg-slate-50/50 text-[11px] font-semibold text-slate-500">
+                <tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/40 text-[11px] font-semibold text-slate-500 dark:text-slate-400">
                   <th className="py-2.5 px-4">Job Position</th>
                   <th className="py-2.5 px-2.5 text-right">Openings</th>
                   <th className="py-2.5 px-2.5 text-right">Applied</th>
@@ -652,56 +656,56 @@ export const ReportBCandidateStatusAnalysis: React.FC = () => {
                   <th className="py-2.5 px-2.5 text-right">Interview</th>
                   <th className="py-2.5 px-2.5 text-right">Selected</th>
                   <th className="py-2.5 px-2.5 text-right">Rejected</th>
-                  <th className="py-2.5 px-2.5 text-right text-amber-700">On Hold*</th>
+                  <th className="py-2.5 px-2.5 text-right text-[#D97706] dark:text-amber-400">On Hold*</th>
                   <th className="py-2.5 px-3 text-right">Total</th>
                   <th className="py-2.5 px-4 text-right">Fill Progress</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-200 text-xs">
+              <tbody className="divide-y divide-slate-200 dark:divide-slate-800 text-xs">
                 {jobSummaryRows.map((row) => (
-                  <tr key={row.job.id} className="hover:bg-slate-50">
+                  <tr key={row.job.id} className="hover:bg-slate-50 dark:hover:bg-slate-800/60">
                     <td className="py-2.5 px-4">
-                      <div className="font-medium text-slate-900">{row.job.title}</div>
-                      <div className="font-mono text-[11px] text-slate-500">
+                      <div className="font-medium text-[#101828] dark:text-white">{row.job.title}</div>
+                      <div className="font-mono text-[11px] text-slate-500 dark:text-slate-400">
                         {row.job.id} · {row.job.department}
                       </div>
                     </td>
-                    <td className="py-2.5 px-2.5 text-right font-mono tabular-nums text-slate-700">
+                    <td className="py-2.5 px-2.5 text-right font-mono tabular-nums text-slate-700 dark:text-slate-300">
                       {row.job.openings}
                     </td>
-                    <td className="py-2.5 px-2.5 text-right font-mono tabular-nums text-slate-700">
+                    <td className="py-2.5 px-2.5 text-right font-mono tabular-nums text-slate-700 dark:text-slate-300">
                       {row.byStatus.Applied}
                     </td>
-                    <td className="py-2.5 px-2.5 text-right font-mono tabular-nums text-slate-700">
+                    <td className="py-2.5 px-2.5 text-right font-mono tabular-nums text-slate-700 dark:text-slate-300">
                       {row.byStatus.Screening}
                     </td>
-                    <td className="py-2.5 px-2.5 text-right font-mono tabular-nums text-slate-700">
+                    <td className="py-2.5 px-2.5 text-right font-mono tabular-nums text-slate-700 dark:text-slate-300">
                       {row.byStatus.Shortlisted}
                     </td>
-                    <td className="py-2.5 px-2.5 text-right font-mono tabular-nums text-slate-700">
+                    <td className="py-2.5 px-2.5 text-right font-mono tabular-nums text-slate-700 dark:text-slate-300">
                       {row.byStatus.Interview}
                     </td>
-                    <td className="py-2.5 px-2.5 text-right font-mono font-semibold text-emerald-700 tabular-nums">
+                    <td className="py-2.5 px-2.5 text-right font-mono font-semibold text-[#059669] dark:text-emerald-400 tabular-nums">
                       {row.byStatus.Selected}
                     </td>
-                    <td className="py-2.5 px-2.5 text-right font-mono tabular-nums text-rose-700">
+                    <td className="py-2.5 px-2.5 text-right font-mono tabular-nums text-[#E11D48] dark:text-rose-400">
                       {row.byStatus.Rejected}
                     </td>
-                    <td className="py-2.5 px-2.5 text-right font-mono tabular-nums text-amber-700">
+                    <td className="py-2.5 px-2.5 text-right font-mono tabular-nums text-[#D97706] dark:text-amber-400">
                       {row.onHold}
                     </td>
-                    <td className="py-2.5 px-3 text-right font-mono font-semibold text-slate-900 tabular-nums">
+                    <td className="py-2.5 px-3 text-right font-mono font-semibold text-[#101828] dark:text-white tabular-nums">
                       {row.total}
                     </td>
                     <td className="py-2.5 px-4 text-right whitespace-nowrap">
                       <div className="inline-flex items-center gap-2">
-                        <div className="w-16 h-2 bg-slate-100 rounded overflow-hidden">
+                        <div className="w-16 h-2 bg-slate-100 dark:bg-slate-800 rounded overflow-hidden">
                           <div
-                            className="h-full bg-emerald-600 rounded transition-all duration-200"
+                            className="h-full bg-[#059669] rounded transition-all duration-200"
                             style={{ width: `${row.fillPct}%` }}
                           />
                         </div>
-                        <span className="font-mono text-[11px] text-slate-700 tabular-nums">
+                        <span className="font-mono text-[11px] text-slate-700 dark:text-slate-300 tabular-nums">
                           {row.byStatus.Selected}/{row.job.openings}
                         </span>
                       </div>
@@ -710,7 +714,7 @@ export const ReportBCandidateStatusAnalysis: React.FC = () => {
                 ))}
               </tbody>
               <tfoot>
-                <tr className="border-t-2 border-slate-200 bg-slate-50 text-xs font-semibold text-slate-900">
+                <tr className="border-t-2 border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/60 text-xs font-semibold text-[#101828] dark:text-white">
                   <td className="py-2.5 px-4">All Requisitions Total</td>
                   <td className="py-2.5 px-2.5 text-right font-mono tabular-nums">
                     {insights.totalOpenings}
@@ -727,19 +731,19 @@ export const ReportBCandidateStatusAnalysis: React.FC = () => {
                   <td className="py-2.5 px-2.5 text-right font-mono tabular-nums">
                     {statusMetrics.counts.Interview}
                   </td>
-                  <td className="py-2.5 px-2.5 text-right font-mono text-emerald-700 tabular-nums">
+                  <td className="py-2.5 px-2.5 text-right font-mono text-[#059669] dark:text-emerald-400 tabular-nums">
                     {statusMetrics.counts.Selected}
                   </td>
-                  <td className="py-2.5 px-2.5 text-right font-mono text-rose-700 tabular-nums">
+                  <td className="py-2.5 px-2.5 text-right font-mono text-[#E11D48] dark:text-rose-400 tabular-nums">
                     {statusMetrics.counts.Rejected}
                   </td>
-                  <td className="py-2.5 px-2.5 text-right font-mono text-amber-700 tabular-nums">
+                  <td className="py-2.5 px-2.5 text-right font-mono text-[#D97706] dark:text-amber-400 tabular-nums">
                     {statusMetrics.onHoldCount}
                   </td>
-                  <td className="py-2.5 px-3 text-right font-mono text-[#0B57D0] tabular-nums">
+                  <td className="py-2.5 px-3 text-right font-mono text-[#2563EB] dark:text-blue-400 tabular-nums">
                     {totalApplications}
                   </td>
-                  <td className="py-2.5 px-4 text-right font-mono text-emerald-700 tabular-nums">
+                  <td className="py-2.5 px-4 text-right font-mono text-[#059669] dark:text-emerald-400 tabular-nums">
                     {insights.fillRate.toFixed(0)}%
                   </td>
                 </tr>
@@ -750,29 +754,29 @@ export const ReportBCandidateStatusAnalysis: React.FC = () => {
 
         {/* Date-Wise Recruitment Pipeline Summary */}
         {hasAvailableDates && (
-          <div className="border border-slate-200 rounded-md overflow-hidden">
-            <div className="px-4 py-3 bg-slate-50/80 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div className="border border-slate-200 dark:border-slate-800 rounded-lg overflow-hidden">
+            <div className="px-4 py-3 bg-slate-50/80 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div className="flex items-center gap-2">
-                <Calendar className="w-4 h-4 text-[#0B57D0] shrink-0" />
+                <Calendar className="w-4 h-4 text-[#2563EB] dark:text-blue-400 shrink-0" />
                 <div>
-                  <h3 className="font-display text-sm font-semibold text-slate-900">
+                  <h3 className="font-display text-sm font-semibold text-[#101828] dark:text-white">
                     Date-Wise Recruitment Pipeline Summary
                   </h3>
-                  <p className="text-[11px] text-slate-500">
+                  <p className="text-[11px] text-slate-500 dark:text-slate-400">
                     Daily cohort distribution grouped by{' '}
                     {dateMode === 'appliedAt' ? 'Application Submission Date' : 'Last Status Update Date'}
                   </p>
                 </div>
               </div>
 
-              <div className="inline-flex items-center p-0.5 bg-slate-200/70 rounded-md self-start sm:self-auto">
+              <div className="inline-flex items-center p-0.5 bg-slate-200/70 dark:bg-slate-900 rounded-md self-start sm:self-auto">
                 <button
                   type="button"
                   onClick={() => setDateMode('appliedAt')}
                   className={`px-2.5 py-1 text-[11px] font-medium rounded transition-colors ${
                     dateMode === 'appliedAt'
-                      ? 'bg-white text-[#0B57D0] shadow-xs'
-                      : 'text-slate-600 hover:text-slate-900'
+                      ? 'bg-white dark:bg-slate-800 text-[#2563EB] dark:text-blue-400 shadow-xs'
+                      : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
                   }`}
                 >
                   Applied Date
@@ -782,8 +786,8 @@ export const ReportBCandidateStatusAnalysis: React.FC = () => {
                   onClick={() => setDateMode('updatedAt')}
                   className={`px-2.5 py-1 text-[11px] font-medium rounded transition-colors ${
                     dateMode === 'updatedAt'
-                      ? 'bg-white text-[#0B57D0] shadow-xs'
-                      : 'text-slate-600 hover:text-slate-900'
+                      ? 'bg-white dark:bg-slate-800 text-[#2563EB] dark:text-blue-400 shadow-xs'
+                      : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
                   }`}
                 >
                   Last Updated Date
@@ -794,7 +798,7 @@ export const ReportBCandidateStatusAnalysis: React.FC = () => {
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>
-                  <tr className="border-b border-slate-200 bg-slate-50/50 text-[11px] font-semibold text-slate-500">
+                  <tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/40 text-[11px] font-semibold text-slate-500 dark:text-slate-400">
                     <th className="py-2 px-4">Date</th>
                     <th className="py-2 px-2.5 text-right">Applied</th>
                     <th className="py-2 px-2.5 text-right">Screening</th>
@@ -802,47 +806,47 @@ export const ReportBCandidateStatusAnalysis: React.FC = () => {
                     <th className="py-2 px-2.5 text-right">Interview</th>
                     <th className="py-2 px-2.5 text-right">Selected</th>
                     <th className="py-2 px-2.5 text-right">Rejected</th>
-                    <th className="py-2 px-2.5 text-right text-amber-700">On Hold*</th>
+                    <th className="py-2 px-2.5 text-right text-[#D97706] dark:text-amber-400">On Hold*</th>
                     <th className="py-2 px-3 text-right">Total</th>
                     <th className="py-2 px-4 w-32">Volume</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-200 text-xs">
+                <tbody className="divide-y divide-slate-200 dark:divide-slate-800 text-xs">
                   {dateSummaryRows.map((d) => {
                     const barPct = (d.total / maxDateTotal) * 100;
                     return (
-                      <tr key={d.date} className="hover:bg-slate-50">
-                        <td className="py-2 px-4 font-mono text-slate-800 whitespace-nowrap tabular-nums">
+                      <tr key={d.date} className="hover:bg-slate-50 dark:hover:bg-slate-800/60">
+                        <td className="py-2 px-4 font-mono text-slate-800 dark:text-slate-200 whitespace-nowrap tabular-nums">
                           {d.date}
                         </td>
-                        <td className="py-2 px-2.5 text-right font-mono tabular-nums text-slate-700">
+                        <td className="py-2 px-2.5 text-right font-mono tabular-nums text-slate-700 dark:text-slate-300">
                           {d.byStatus.Applied}
                         </td>
-                        <td className="py-2 px-2.5 text-right font-mono tabular-nums text-slate-700">
+                        <td className="py-2 px-2.5 text-right font-mono tabular-nums text-slate-700 dark:text-slate-300">
                           {d.byStatus.Screening}
                         </td>
-                        <td className="py-2 px-2.5 text-right font-mono tabular-nums text-slate-700">
+                        <td className="py-2 px-2.5 text-right font-mono tabular-nums text-slate-700 dark:text-slate-300">
                           {d.byStatus.Shortlisted}
                         </td>
-                        <td className="py-2 px-2.5 text-right font-mono tabular-nums text-slate-700">
+                        <td className="py-2 px-2.5 text-right font-mono tabular-nums text-slate-700 dark:text-slate-300">
                           {d.byStatus.Interview}
                         </td>
-                        <td className="py-2 px-2.5 text-right font-mono font-semibold text-emerald-700 tabular-nums">
+                        <td className="py-2 px-2.5 text-right font-mono font-semibold text-[#059669] dark:text-emerald-400 tabular-nums">
                           {d.byStatus.Selected}
                         </td>
-                        <td className="py-2 px-2.5 text-right font-mono text-rose-700 tabular-nums">
+                        <td className="py-2 px-2.5 text-right font-mono text-[#E11D48] dark:text-rose-400 tabular-nums">
                           {d.byStatus.Rejected}
                         </td>
-                        <td className="py-2 px-2.5 text-right font-mono text-amber-700 tabular-nums">
+                        <td className="py-2 px-2.5 text-right font-mono text-[#D97706] dark:text-amber-400 tabular-nums">
                           {d.onHold}
                         </td>
-                        <td className="py-2 px-3 text-right font-mono font-semibold text-slate-900 tabular-nums">
+                        <td className="py-2 px-3 text-right font-mono font-semibold text-[#101828] dark:text-white tabular-nums">
                           {d.total}
                         </td>
                         <td className="py-2 px-4">
-                          <div className="h-2.5 bg-slate-100 rounded overflow-hidden">
+                          <div className="h-2.5 bg-slate-100 dark:bg-slate-800 rounded overflow-hidden">
                             <div
-                              className="h-full bg-[#0B57D0] rounded transition-all duration-200"
+                              className="h-full bg-[#2563EB] rounded transition-all duration-200"
                               style={{ width: `${Math.max(barPct, 8)}%` }}
                             />
                           </div>
@@ -852,7 +856,7 @@ export const ReportBCandidateStatusAnalysis: React.FC = () => {
                   })}
                 </tbody>
                 <tfoot>
-                  <tr className="border-t-2 border-slate-200 bg-slate-50 text-xs font-semibold text-slate-900">
+                  <tr className="border-t-2 border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/60 text-xs font-semibold text-[#101828] dark:text-white">
                     <td className="py-2.5 px-4">
                       Total ({dateSummaryRows.length} Active Dates)
                     </td>
@@ -868,16 +872,16 @@ export const ReportBCandidateStatusAnalysis: React.FC = () => {
                     <td className="py-2.5 px-2.5 text-right font-mono tabular-nums">
                       {statusMetrics.counts.Interview}
                     </td>
-                    <td className="py-2.5 px-2.5 text-right font-mono text-emerald-700 tabular-nums">
+                    <td className="py-2.5 px-2.5 text-right font-mono text-[#059669] dark:text-emerald-400 tabular-nums">
                       {statusMetrics.counts.Selected}
                     </td>
-                    <td className="py-2.5 px-2.5 text-right font-mono text-rose-700 tabular-nums">
+                    <td className="py-2.5 px-2.5 text-right font-mono text-[#E11D48] dark:text-rose-400 tabular-nums">
                       {statusMetrics.counts.Rejected}
                     </td>
-                    <td className="py-2.5 px-2.5 text-right font-mono text-amber-700 tabular-nums">
+                    <td className="py-2.5 px-2.5 text-right font-mono text-[#D97706] dark:text-amber-400 tabular-nums">
                       {statusMetrics.onHoldCount}
                     </td>
-                    <td className="py-2.5 px-3 text-right font-mono text-[#0B57D0] tabular-nums">
+                    <td className="py-2.5 px-3 text-right font-mono text-[#2563EB] dark:text-blue-400 tabular-nums">
                       {totalApplications}
                     </td>
                     <td className="py-2.5 px-4" />
@@ -889,24 +893,24 @@ export const ReportBCandidateStatusAnalysis: React.FC = () => {
         )}
 
         {/* Managerial Insights Section */}
-        <div className="border border-slate-200 rounded-md p-4 bg-slate-50/50 space-y-3">
+        <div className="border border-slate-200 dark:border-slate-800 rounded-lg p-4 bg-slate-50/50 dark:bg-slate-800/30 space-y-3">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
-            <h3 className="font-display text-sm font-semibold text-slate-900">
+            <h3 className="font-display text-sm font-semibold text-[#101828] dark:text-white">
               Managerial Insights: Bottlenecks &amp; Hiring Progress
             </h3>
-            <span className="text-[11px] text-slate-500">
+            <span className="text-[11px] text-slate-500 dark:text-slate-400">
               Dynamically derived from live session records
             </span>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
-            <div className="bg-white border border-slate-200 rounded-md p-3.5 space-y-1.5">
-              <div className="flex items-center gap-1.5 font-semibold text-emerald-800">
+            <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg p-3.5 space-y-1.5">
+              <div className="flex items-center gap-1.5 font-semibold text-[#059669] dark:text-emerald-400">
                 <TrendingUp className="w-3.5 h-3.5 shrink-0" />
                 <span>Hiring Progress &amp; Fill Rate</span>
               </div>
-              <p className="text-slate-600 leading-relaxed">
-                <span className="font-semibold text-slate-900 tabular-nums">
+              <p className="text-slate-600 dark:text-slate-300 leading-relaxed">
+                <span className="font-semibold text-[#101828] dark:text-white tabular-nums">
                   {statusMetrics.counts.Selected} of {insights.totalOpenings}
                 </span>{' '}
                 total openings are filled ({insights.fillRate.toFixed(1)}% fulfillment).{' '}
@@ -920,13 +924,13 @@ export const ReportBCandidateStatusAnalysis: React.FC = () => {
               </p>
             </div>
 
-            <div className="bg-white border border-slate-200 rounded-md p-3.5 space-y-1.5">
-              <div className="flex items-center gap-1.5 font-semibold text-[#0B57D0]">
+            <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg p-3.5 space-y-1.5">
+              <div className="flex items-center gap-1.5 font-semibold text-[#2563EB] dark:text-blue-400">
                 <Users className="w-3.5 h-3.5 shrink-0" />
                 <span>Pipeline Bottleneck Concentration</span>
               </div>
-              <p className="text-slate-600 leading-relaxed">
-                <span className="font-semibold text-slate-900 tabular-nums">
+              <p className="text-slate-600 dark:text-slate-300 leading-relaxed">
+                <span className="font-semibold text-[#101828] dark:text-white tabular-nums">
                   {insights.activeCount} applications ({insights.activeShare.toFixed(1)}%)
                 </span>{' '}
                 remain in active pre-offer stages.{' '}
@@ -936,13 +940,13 @@ export const ReportBCandidateStatusAnalysis: React.FC = () => {
               </p>
             </div>
 
-            <div className="bg-white border border-slate-200 rounded-md p-3.5 space-y-1.5">
-              <div className="flex items-center gap-1.5 font-semibold text-amber-800">
+            <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg p-3.5 space-y-1.5">
+              <div className="flex items-center gap-1.5 font-semibold text-[#D97706] dark:text-amber-400">
                 <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
                 <span>On Hold &amp; Attrition Balance</span>
               </div>
-              <p className="text-slate-600 leading-relaxed">
-                <span className="font-semibold text-slate-900 tabular-nums">
+              <p className="text-slate-600 dark:text-slate-300 leading-relaxed">
+                <span className="font-semibold text-[#101828] dark:text-white tabular-nums">
                   {insights.onHoldCount} application(s) ({insights.onHoldShare.toFixed(1)}%)
                 </span>{' '}
                 are placed On Hold during screening
@@ -950,11 +954,11 @@ export const ReportBCandidateStatusAnalysis: React.FC = () => {
                   ? ` (${insights.holdReqs.join(', ')})`
                   : ''}
                 . Overall conversion stands at{' '}
-                <span className="font-semibold text-emerald-700 tabular-nums">
+                <span className="font-semibold text-[#059669] dark:text-emerald-400 tabular-nums">
                   {insights.selectedShare.toFixed(1)}% Selected
                 </span>{' '}
                 versus{' '}
-                <span className="font-semibold text-rose-700 tabular-nums">
+                <span className="font-semibold text-[#E11D48] dark:text-rose-400 tabular-nums">
                   {insights.rejectedShare.toFixed(1)}% Rejected
                 </span>
                 .
